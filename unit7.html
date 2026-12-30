@@ -36,22 +36,69 @@ a{color:#245fb5}footer{text-align:center;color:var(--muted);font-size:13px;paddi
 <div class="visual"><svg id="sector" viewBox="0 0 300 240" role="img" aria-label="扇形面積示意圖"></svg><small>黃色部分是扇形面積。</small></div></div>
 </section>
 
-<section class="card"><div class="tag">STEP 4 · 生活應用動畫</div><h2>牛被繩子綁在草地上，最多能吃到多大的範圍？</h2>
-<div class="grid"><div><p>想像牛被綁在草地中央的木樁上，繩子長度就是牛能走到的最遠距離，也就是圓的<strong>半徑</strong>。</p>
-<div class="note">牛能活動的範圍是一個圓：<br><strong>可活動面積 = 半徑 × 半徑 × 3.14</strong></div>
-<label>繩子長度（半徑）：<strong id="ropeLabel">4 公尺</strong></label><input id="rope" type="range" min="1" max="8" value="4">
-<div class="stats"><div class="stat"><span>繩長／半徑</span><strong id="ropeVal">4 m</strong></div><div class="stat"><span>可吃草面積</span><strong id="grazeArea">50.24 m²</strong></div></div>
-<div class="step-line" id="cowSteps">面積 = 4 × 4 × 3.14 = 50.24 平方公尺</div>
-<button id="cowToggle" class="primary-action" type="button">暫停牛的移動</button></div>
-<div class="visual"><svg id="cowScene" viewBox="0 0 320 280" role="img" aria-label="牛以木樁為中心沿圓形範圍吃草的動畫"><defs><pattern id="grass" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M2 10 l2 -5 M8 11 l2 -4" stroke="#a4c98d" stroke-width="1"/></pattern></defs><circle id="grazeCircle" cx="160" cy="140" r="64" fill="#bde6a8" fill-opacity=".8" stroke="#4b9b52" stroke-dasharray="5 4" stroke-width="2"/><circle cx="160" cy="140" r="5" fill="#80552e"/><text x="169" y="145" font-size="11" fill="#684a2d">木樁</text><g id="cowOrbit" style="transform-box:view-box;transform-origin:160px 140px;animation:cowOrbit 7s linear infinite"><text x="160" y="78" text-anchor="middle" font-size="27">🐄</text></g><text x="160" y="270" text-anchor="middle" font-size="12" fill="#55724a">綠色圓形是牛能走到的草地範圍</text></svg><small>牛沿著繩子能到達的邊界移動，綠色整個圓形都是可吃草的範圍。</small></div></div>
+<section class="card"><div class="tag">STEP 4 · 進階生活應用</div><h2>牛吃草（二）：繩子繞過牛舍的障礙物</h2>
+<p>牛被繫在牛舍左上角的木樁上。牛舍會擋住右下方的路，因此牛不能走完整個圓；當繩子沿著牛舍左側繞到左下角後，剩下的繩長還能讓牛再走出一小段圓弧。</p>
+<div class="grid">
+<div>
+ <div class="note"><b>先看懂兩個活動區域：</b><br>① 大範圍：半徑是整條繩長的 <b>3/4 圓</b>。<br>② 繞過牛舍左下角後：剩餘繩長形成一個 <b>1/4 圓</b>。</div>
+ <label>繩子總長：<strong id="obRopeLabel">8 公尺</strong></label><input id="obRope" type="range" min="6" max="12" step="1" value="8">
+ <label>牛舍左側長度：<strong id="obWallLabel">6 公尺</strong></label><input id="obWall" type="range" min="2" max="10" step="1" value="6">
+ <div class="stats">
+  <div class="stat"><span>大扇形半徑（繩長）</span><strong id="obBigR">8 m</strong></div>
+  <div class="stat"><span>繞過牛舍後剩餘</span><strong id="obRemain">2 m</strong></div>
+ </div>
+ <div class="step-line" id="obSteps"></div>
+ <button id="obPlay" class="primary-action" type="button">暫停動畫</button>
+</div>
+<div class="visual">
+ <svg id="obScene" viewBox="0 0 400 330" role="img" aria-label="牛舍擋住四分之一圓，牛繩繞過牛舍左下角後形成額外四分之一圓的示意圖">
+  <defs><pattern id="obGrass" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M2 10l2-5 M8 11l2-4" stroke="#a4c98d" stroke-width="1"/></pattern></defs>
+  <path id="obBigArea" d="" fill="#9bd8ad" fill-opacity=".78" stroke="#32965b" stroke-width="2"/>
+  <path id="obSmallArea" d="" fill="#f6cf78" fill-opacity=".9" stroke="#bd8b25" stroke-width="2"/>
+  <rect id="obHouse" x="160" y="90" width="90" height="68" rx="3" fill="#e8edf3" stroke="#52647a" stroke-width="2"/>
+  <path d="M160 90 L205 55 L250 90" fill="#d4dce6" stroke="#52647a" stroke-width="2"/>
+  <text x="205" y="125" text-anchor="middle" font-size="17" font-weight="bold" fill="#35465c">牛舍</text>
+  <text x="205" y="145" text-anchor="middle" font-size="12" fill="#52647a">8 m × 6 m</text>
+  <circle cx="160" cy="90" r="5" fill="#80552e"/><text x="151" y="78" text-anchor="end" font-size="12" fill="#684a2d">繫牛處</text>
+  <path id="obRopeLine" d="M160 90 L160 158" stroke="#b66a32" stroke-width="3" stroke-dasharray="5 3" fill="none"/>
+  <path id="obBigArc" d="" fill="none" stroke="#32965b" stroke-width="4" stroke-dasharray="7 4"/>
+  <path id="obSmallArc" d="" fill="none" stroke="#bd8b25" stroke-width="4" stroke-dasharray="5 3"/>
+  <text id="obBigLabel" x="55" y="190" font-size="13" fill="#247846" font-weight="bold">3/4 圓：半徑 8 m</text>
+  <text id="obSmallLabel" x="170" y="220" font-size="12" fill="#986719" font-weight="bold">1/4 圓：半徑 2 m</text>
+  <path id="obCowPath" d="" fill="none" stroke="none"/>
+  <text id="obCow" font-size="24" text-anchor="middle">🐄<animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#obCowPath"/></animateMotion></text>
+  <text x="200" y="310" text-anchor="middle" font-size="12" fill="#55724a">綠色：大範圍　黃色：繞過牛舍後新增的範圍</text>
+ </svg>
+ <small>牛舍（灰色）是障礙物；綠色與黃色區域合起來才是牛能吃到草的範圍。</small>
+</div>
+</div>
+<div class="note"><b>記住解題順序：</b>先算繩子繞過牛舍後剩多少，再分別計算大扇形與小扇形面積，最後相加。若繩長沒有超過牛舍邊長，就不會有第二個小扇形。</div>
 </section>
 <section class="card"><div class="tag">STEP 5 · 小試身手</div><h2>選出正確答案</h2><div id="quiz"></div></section><footer><a href="./index.html">← 回到數學互動教室首頁</a></footer></main><script>
 const $=id=>document.getElementById(id),r=$('radius'),a=$('angle');
 function draw(){let n=+r.value,area=n*n*3.14,rad=Math.min(90,n*9);$('rlabel').textContent='半徑 '+n+' cm';$('rv').textContent=n+' cm';$('dv').textContent=(2*n)+' cm';$('av').textContent=area.toFixed(2)+' cm²';$('areaFormula').textContent=n+' × '+n+' × 3.14 = '+area.toFixed(2)+' cm²';$('circle7').innerHTML='<circle cx="160" cy="125" r="'+rad+'" fill="#9fc5f5" stroke="#3978d5" stroke-width="3"/><line x1="160" y1="125" x2="'+(160+rad)+'" y2="125" stroke="#203047" stroke-width="2"/><text x="160" y="240" text-anchor="middle" font-size="13" fill="#203047">半徑 '+n+' cm</text>';let deg=+a.value,sector=area*deg/360; $('angleLabel').textContent=deg+'°';$('angleVal').textContent=deg+'°';$('sectorVal').textContent=sector.toFixed(2)+' cm²';$('sectorSteps').innerHTML='扇形面積 = '+area.toFixed(2)+' × <span class="fraction"><span class="top">'+deg+'°</span><span class="bottom">360°</span></span> = <b>'+sector.toFixed(2)+' cm²</b>';let x=150+85*Math.cos(-Math.PI/2+deg*Math.PI/180),y=115+85*Math.sin(-Math.PI/2+deg*Math.PI/180),large=deg>180?1:0,path='M150 115 L150 30 A85 85 0 '+large+' 1 '+x+' '+y+' Z';$('sector').innerHTML='<circle cx="150" cy="115" r="85" fill="#e8eef7" stroke="#9aa9bb" stroke-width="2"/><path d="'+path+'" fill="#f6cb70" stroke="#bd8b25" stroke-width="2"/>';}
-const rope=$('rope'),cowOrbit=$('cowOrbit');
-function drawCow(){let rr=+rope.value,rad=rr*16,area=rr*rr*3.14;$('ropeLabel').textContent=rr+' 公尺';$('ropeVal').textContent=rr+' m';$('grazeArea').textContent=area.toFixed(2)+' m²';$('cowSteps').textContent='面積 = '+rr+' × '+rr+' × 3.14 = '+area.toFixed(2)+' 平方公尺';$('grazeCircle').setAttribute('r',rad);cowOrbit.innerHTML='<text x="160" y="'+(140-rad+12)+'" text-anchor="middle" font-size="27">🐄</text>';}
-rope.addEventListener('input',drawCow);drawCow();
-$('cowToggle').addEventListener('click',()=>{let paused=cowOrbit.style.animationPlayState==='paused';cowOrbit.style.animationPlayState=paused?'running':'paused';$('cowToggle').textContent=paused?'暫停牛的移動':'繼續牛的移動';});
+const obRope=$('obRope'),obWall=$('obWall'),obCow=$('obCow');
+function drawObstacleCow(){
+ let L=+obRope.value,H=+obWall.value,remain=Math.max(0,L-H),bigArea=3/4*L*L*3.14,smallArea=1/4*remain*remain*3.14,total=bigArea+smallArea;
+ $('obRopeLabel').textContent=L+' 公尺';$('obWallLabel').textContent=H+' 公尺';$('obBigR').textContent=L+' m';$('obRemain').textContent=remain+' m';
+ // Keep the picture proportional while fitting the SVG viewBox.
+ const scale= Math.min(11,90/L),cx=145,cy=82,R=L*scale,wall=H*scale,extra=remain*scale;
+ const houseX=cx,houseY=cy,houseW=8*scale,houseH=H*scale,smallR=extra;
+ // 270-degree accessible sector around the tether point (the house blocks the southeast quadrant).
+ const bigPath='M '+cx+' '+(cy-R)+' A '+R+' '+R+' 0 1 0 '+(cx-R)+' '+cy+' L '+cx+' '+cy+' Z';
+ // Extra quarter-circle is centered at the lower-left house corner and extends below/right of the house.
+ const smallPath=remain>0?'M '+cx+' '+(cy+wall)+' L '+(cx+smallR)+' '+(cy+wall)+' A '+smallR+' '+smallR+' 0 0 1 '+cx+' '+(cy+wall+smallR)+' Z':'';
+ $('obBigArea').setAttribute('d',bigPath);$('obBigArc').setAttribute('d','M '+cx+' '+(cy-R)+' A '+R+' '+R+' 0 1 0 '+(cx-R)+' '+cy);
+ $('obSmallArea').setAttribute('d',smallPath);$('obSmallArc').setAttribute('d',remain>0?'M '+(cx+smallR)+' '+(cy+wall)+' A '+smallR+' '+smallR+' 0 0 1 '+cx+' '+(cy+wall+smallR):'');
+ $('obHouse').setAttribute('x',cx);$('obHouse').setAttribute('y',cy);$('obHouse').setAttribute('width',8*scale);$('obHouse').setAttribute('height',wall);
+ $('obRopeLine').setAttribute('d','M '+cx+' '+cy+' L '+cx+' '+(cy+wall));
+ $('obBigLabel').setAttribute('x',Math.max(8,cx-R+4));$('obBigLabel').setAttribute('y',cy+R*.65);$('obBigLabel').textContent='3/4 圓：半徑 '+L+' m';
+ $('obSmallLabel').setAttribute('x',cx+3);$('obSmallLabel').setAttribute('y',cy+wall+smallR+20);$('obSmallLabel').textContent=remain>0?'1/4 圓：半徑 '+remain+' m':'沒有剩餘繩長';
+ $('obCowPath').setAttribute('d','M '+cx+' '+(cy-R)+' A '+R+' '+R+' 0 1 0 '+(cx-R)+' '+cy+(remain>0?' L '+cx+' '+(cy+wall)+' A '+smallR+' '+smallR+' 0 0 1 '+(cx+smallR)+' '+(cy+wall):''));
+ $('obSteps').innerHTML='① 大扇形：<span class="fraction"><span class="top">3</span><span class="bottom">4</span></span> × '+L+' × '+L+' × 3.14 = '+bigArea.toFixed(2)+' m²<br>② 剩餘繩長：'+L+' − '+H+' = <b>'+remain+' m</b><br>③ 小扇形：'+(remain>0?'<span class="fraction"><span class="top">1</span><span class="bottom">4</span></span> × '+remain+' × '+remain+' × 3.14 = '+smallArea.toFixed(2)+' m²':'0 m²（沒有剩餘繩長）')+'<br>④ 總面積：'+bigArea.toFixed(2)+' + '+smallArea.toFixed(2)+' = <b>'+total.toFixed(2)+' 平方公尺</b>';
+}
+obRope.addEventListener('input',drawObstacleCow);obWall.addEventListener('input',drawObstacleCow);drawObstacleCow();
+$('obPlay').addEventListener('click',()=>{const anim=obCow.querySelector('animateMotion');const paused=obCow.dataset.paused==='true';if(paused){anim.beginElement();obCow.dataset.paused='false';$('obPlay').textContent='暫停動畫';}else{anim.endElement();obCow.dataset.paused='true';$('obPlay').textContent='播放動畫';}});
 r.addEventListener('input',draw);a.addEventListener('input',draw);draw();
 const qs=[['半徑 5 公分的圓，面積約是多少？',['15.7 cm²','31.4 cm²','78.5 cm²','157 cm²'],2,'5 × 5 × 3.14 = 78.5 cm²。'],['直徑 8 公分的圓，半徑是多少？',['4 公分','8 公分','16 公分','2 公分'],0,'半徑是直徑的一半，8 ÷ 2 = 4 公分。'],['90° 扇形占整個圓的幾分之幾？',['1/2','1/3','1/4','3/4'],2,'90 ÷ 360 = 1/4。']];
 $('quiz').innerHTML=qs.map((q,i)=>'<div class="quiz"><b>第 '+(i+1)+' 題</b><p>'+q[0]+'</p><div class="opts">'+q[1].map((o,j)=>'<button data-q="'+i+'" data-a="'+j+'">'+('ABCD'[j])+'. '+o+'</button>').join('')+'</div><div class="feedback" id="f'+i+'"></div></div>').join('');
