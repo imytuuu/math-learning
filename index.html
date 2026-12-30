@@ -3,219 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>邊長改變，面積怎麼變？｜六年級數學</title>
+<title>六年級數學互動教室</title>
 <style>
-:root{--blue:#3978d5;--green:#159b68;--ink:#203047;--muted:#65758b;--paper:#f3f6fa;--line:#dce5ef}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
-header{background:linear-gradient(120deg,#245bb2,#268c83);color:white;padding:28px 20px}header .wrap,main{max-width:1080px;margin:auto}
-h1{font-size:clamp(26px,4vw,39px);margin:5px 0 8px}header p{margin:0;line-height:1.6;opacity:.95}main{padding:22px 16px 45px}
-.layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #24364b0b;margin-bottom:16px}
-.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--green);font-weight:850}h2{font-size:19px;margin:5px 0 14px}
-.mode{display:flex;gap:8px;margin:12px 0 18px}.mode button{flex:1;background:#eef2f8;color:#344761}.mode button.active{background:#245fb5;color:white}
-button{border:0;border-radius:11px;padding:11px 14px;font-weight:750;cursor:pointer}button:hover{filter:brightness(.97)}button:disabled{cursor:default}
-.sliderline{display:flex;align-items:center;gap:12px}.big{font-size:29px;font-weight:900;color:var(--green);min-width:86px}input[type=range]{width:100%;accent-color:var(--green)}
-.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.note{background:#fff8e8;border:1px solid #f1dfb2;border-radius:13px;padding:14px;line-height:1.75;margin-top:16px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.stat{background:#f5f7fa;border-radius:12px;padding:12px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:24px}
-.visuals{display:grid;grid-template-columns:1fr 1fr;gap:10px}.visualbox{background:#f7f9fc;border-radius:14px;padding:9px;text-align:center;min-width:0}.visualbox h3{margin:3px 0;font-size:15px}.visualbox small{color:var(--muted);display:block;min-height:20px}
-svg{display:block;width:100%;height:auto;aspect-ratio:1/1;max-height:330px}.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.result{background:#eaf7f1;border:1px solid #c8ead9;border-radius:14px;padding:15px;margin-top:13px;text-align:center}.equation{font-size:clamp(24px,4vw,34px);font-weight:900;color:#11865a}
-.quiz-card{background:#f8fafc;border-radius:14px;padding:15px}.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.quiz-options button{background:#f2f5fa;border:1px solid var(--line);text-align:left}.feedback{min-height:25px;font-weight:700;line-height:1.6;margin-top:8px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.card{padding:16px}}@media(max-width:430px){.visualbox{padding:6px}.stats{gap:7px}.stat strong{font-size:21px}}
+:root{
+  color-scheme:light;
+  --paper:#f5efe4;
+  --card:#fffcf6;
+  --ink:#463d32;
+  --muted:#806b55;
+  --line:#ddd0bc;
+  --accent:#9b7854;
+  --hover:#eee3d2;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(100%,950px);padding:48px 32px 64px}
+header{margin:0 0 36px}
+.edition{font-size:14px;font-weight:650;color:var(--muted);letter-spacing:.12em;margin:0 0 10px}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.22;font-weight:800;letter-spacing:.02em;margin:0}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.unit{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:146px;padding:27px 58px 27px 27px;border:1.5px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);text-decoration:none;transition:background-color .15s,border-color .15s}
+.unit:hover{background:var(--hover);border-color:var(--accent)}
+.unit:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.unit .number{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.unit .name{font-size:clamp(19px,2.6vw,25px);font-weight:750;line-height:1.4}
+.arrow{position:absolute;right:25px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--accent);line-height:1}
+@media(max-width:560px){body{place-items:start center}main{padding:43px 20px 36px}header{margin-bottom:25px}nav{grid-template-columns:1fr;gap:12px}.unit{min-height:112px;padding:20px 48px 20px 20px;gap:6px}.arrow{right:19px}.unit .name{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.unit{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<div style="font-size:13px;font-weight:800;letter-spacing:.12em">康軒版國小六年級數學・放大圖與縮圖</div>
-<h1>邊長改變，面積怎麼變？</h1>
-<p>切換放大或縮小，觀察圖形大小與格子的變化。彩色區塊幫助你看見：一個原圖可以組成多少個小正方形。</p>
-</div></header>
-
-<section style="max-width:1080px;margin:18px auto 0;padding:0 16px">
- <div style="background:#fff;border:1px solid #dce5ef;border-radius:18px;padding:18px">
-  <div style="font-size:12px;letter-spacing:.08em;color:#159b68;font-weight:850">選擇學習單元</div>
-  <h2 style="margin:5px 0 14px;font-size:20px">六年級數學互動教室</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
-   <a href="./unit6.html" style="display:block;text-decoration:none;color:#203047;background:#eef4ff;border-radius:13px;padding:14px"><b style="color:#3978d5;font-size:22px">06</b><br><b>圓周長與扇形周長</b><br><small>圓周率、圓周長、扇形周長</small></a>
-   <a href="./unit7.html" style="display:block;text-decoration:none;color:#203047;background:#edf8f2;border-radius:13px;padding:14px"><b style="color:#159b68;font-size:22px">07</b><br><b>圓面積與扇形面積</b><br><small>圓面積公式、圓心角、扇形面積</small></a>
-   <a href="./unit8.html" style="display:block;text-decoration:none;color:#203047;background:#fff6e8;border-radius:13px;padding:14px"><b style="color:#b17b35;font-size:22px">08</b><br><b>認識速率</b><br><small>速率公式、距離時間、單位換算</small></a>
-   <a href="./unit9.html" style="display:block;text-decoration:none;color:#203047;background:#f3efff;border-radius:13px;padding:14px"><b style="color:#8661c5;font-size:22px">09</b><br><b>放大圖、縮圖與比例尺</b><br><small>邊長、面積倍數、比例尺</small></a>
-  </div>
- </div>
-</section>
-
 <main>
-<div class="layout">
-<section class="card">
-<div class="eyebrow">STEP 1 · 選擇變化方式</div><h2>要放大還是縮小？</h2>
-<div class="mode"><button id="enlargeMode" class="active">放大圖</button><button id="shrinkMode">縮小圖</button></div>
-<div class="eyebrow">STEP 2 · 調整邊長倍數</div>
-<div class="sliderline"><div class="big" id="scaleLabel">2 倍</div><input id="scale" type="range" min="2" max="4" step="1" value="2"></div>
-<div class="ticks" id="ticks"><span>2 倍</span><span>3 倍</span><span>4 倍</span></div>
-<div class="note" id="prompt"><b>想一想：</b><br>原圖是 2 × 2 格。邊長放大 2 倍後，橫向和縱向各排 2 個原圖，總共會有幾個原圖？</div>
-<div class="stats">
-<div class="stat"><span>原圖邊長</span><strong id="originalSide">2 格</strong></div>
-<div class="stat"><span id="changedSideLabel">放大後邊長</span><strong id="changedSide">4 格</strong></div>
-<div class="stat"><span>原圖面積</span><strong id="originalArea">4 格</strong></div>
-<div class="stat"><span id="changedAreaLabel">放大後面積</span><strong id="changedArea">16 格</strong></div>
-</div>
-</section>
-<section class="card">
-<div class="eyebrow">STEP 3 · 觀察圖形</div><h2>兩張圖使用相同的格子比例</h2>
-<div class="visuals">
-<div class="visualbox"><h3 style="color:var(--blue)">原圖（1 倍）</h3><svg id="original" viewBox="0 0 300 300" role="img" aria-label="原圖"></svg><small id="originalCaption">2 × 2 = 4 格</small></div>
-<div class="visualbox"><h3 id="changedTitle" style="color:var(--green)">放大圖（2 倍）</h3><svg id="changed" viewBox="0 0 300 300" role="img" aria-label="放大或縮小後的圖形"></svg><small id="changedCaption">4 × 4 = 16 格</small></div>
-</div>
-<div class="legend" id="legend"><span><i class="dot" style="background:#f8c86a"></i>每個顏色代表一個 2 × 2 原圖</span><span>細格線代表 1 格</span></div>
-<div class="result"><div>面積變成原來的</div><div class="equation" id="areaMultiple">4 倍</div><div id="formula">2 × 2 = 4</div></div>
-</section>
-</div>
-<section class="card">
-<div class="eyebrow">STEP 4 · 看懂顏色代表什麼</div><h2 id="colorTitle">2 倍放大圖裡，有 4 個「原圖大小」的區塊</h2>
-<p id="colorExplanation" style="line-height:1.8;margin-bottom:8px">放大後，橫向排了 2 個原圖，縱向也排了 2 個原圖，所以一共是 4 個原圖面積。</p>
-<div class="note" id="shrinkNote" hidden></div>
-</section>
-<section class="card">
-<div class="eyebrow">STEP 5 · 綜合練習</div><h2>放大圖、縮小圖都來練習</h2>
-<p style="color:var(--muted);font-size:14px">共 6 題。每題選出答案後，可以立即查看解析。</p>
-<div id="quizList" style="display:grid;gap:14px"></div>
-<div class="result"><div>目前答對</div><div class="equation" id="quizScore">0 / 6 題</div><div id="quizProgress">慢慢想，不用急！</div></div>
-<button id="reset" style="background:#e8eef7;color:#29415f;margin-top:12px">重新作答</button>
-</section>
-<footer>六年級數學互動教材｜可離線使用，建議搭配投影或觸控螢幕教學</footer>
+<header>
+  <p class="edition">康軒版・國小六年級</p>
+  <h1>數學互動教室</h1>
+</header>
+<nav aria-label="選擇學習單元">
+  <a class="unit" href="./unit6.html"><span class="number">第 6 單元</span><span class="name">圓周長與扇形周長</span><span class="arrow" aria-hidden="true">→</span></a>
+  <a class="unit" href="./unit7.html"><span class="number">第 7 單元</span><span class="name">圓面積與扇形面積</span><span class="arrow" aria-hidden="true">→</span></a>
+  <a class="unit" href="./unit8.html"><span class="number">第 8 單元</span><span class="name">認識速率</span><span class="arrow" aria-hidden="true">→</span></a>
+  <a class="unit" href="./unit9.html"><span class="number">第 9 單元</span><span class="name">放大圖、縮圖與比例尺</span><span class="arrow" aria-hidden="true">→</span></a>
+</nav>
 </main>
-<script>
-(function(){
-'use strict';
-var $=function(id){return document.getElementById(id);};
-var slider=$('scale'),mode='enlarge';
-var palette=['#f8c86a','#8ed5bd','#a9c8f7','#e7a9bd','#c3b0ed','#f2a77d','#9ed5e7','#c5d88b','#f0b6df','#b5c7d8','#f4d18c','#a8c6a0','#c6b3e5','#f0a6a6','#8bc9c4','#d5bd8e'];
-function drawSquare(svg,side,unit,pad,color,tiles,tileSide){
- var size=side*unit,out='',r,c,i,x;
- if(tiles){
-  var count=side/tileSide;
-  for(r=0;r<count;r++)for(c=0;c<count;c++){
-   out+='<rect x="'+(pad+c*tileSide*unit)+'" y="'+(pad+r*tileSide*unit)+'" width="'+(tileSide*unit)+'" height="'+(tileSide*unit)+'" fill="'+palette[(r*count+c)%palette.length]+'" stroke="#ffffff" stroke-width="1.2"/>';
-  }
- }else{
-  out+='<rect x="'+pad+'" y="'+pad+'" width="'+size+'" height="'+size+'" fill="'+color+'" fill-opacity=".22"/>';
- }
- out+='<rect x="'+pad+'" y="'+pad+'" width="'+size+'" height="'+size+'" fill="none" stroke="'+color+'" stroke-width="2.5"/>';
- for(i=1;i<side;i++){
-  x=pad+i*unit;
-  out+='<line x1="'+x+'" y1="'+pad+'" x2="'+x+'" y2="'+(pad+size)+'" stroke="#43566b" stroke-opacity=".65" stroke-width="1.1"/>';
-  out+='<line x1="'+pad+'" y1="'+x+'" x2="'+(pad+size)+'" y2="'+x+'" stroke="#43566b" stroke-opacity=".65" stroke-width="1.1"/>';
- }
- svg.innerHTML=out;
-}
-function drawShrink(svg,side){
- var unit=42,pad=66,base=4*unit,size=side*unit,out='',i,x;
- out+='<rect x="'+pad+'" y="'+pad+'" width="'+base+'" height="'+base+'" fill="#f8fafc" stroke="#8998aa" stroke-width="2" stroke-dasharray="5 4"/>';
- for(i=1;i<4;i++){
-  x=pad+i*unit;
-  out+='<line x1="'+x+'" y1="'+pad+'" x2="'+x+'" y2="'+(pad+base)+'" stroke="#aab5c3" stroke-width=".85" stroke-dasharray="3 3"/>';
-  out+='<line x1="'+pad+'" y1="'+x+'" x2="'+(pad+base)+'" y2="'+x+'" stroke="#aab5c3" stroke-width=".85" stroke-dasharray="3 3"/>';
- }
- out+='<rect x="'+pad+'" y="'+pad+'" width="'+size+'" height="'+size+'" fill="#69c49c" fill-opacity=".92" stroke="#159b68" stroke-width="2.5"/>';
- for(i=1;i<side;i++){
-  x=pad+i*unit;
-  out+='<line x1="'+x+'" y1="'+pad+'" x2="'+x+'" y2="'+(pad+size)+'" stroke="#176b50" stroke-width="1"/>';
-  out+='<line x1="'+pad+'" y1="'+x+'" x2="'+(pad+size)+'" y2="'+x+'" stroke="#176b50" stroke-width="1"/>';
- }
- var tileCount=4/side;
- for(i=1;i<tileCount;i++){
-  x=pad+i*side*unit;
-  out+='<line x1="'+x+'" y1="'+pad+'" x2="'+x+'" y2="'+(pad+base)+'" stroke="#65758b" stroke-width="1.5" stroke-dasharray="5 4"/>';
-  out+='<line x1="'+pad+'" y1="'+x+'" x2="'+(pad+base)+'" y2="'+x+'" stroke="#65758b" stroke-width="1.5" stroke-dasharray="5 4"/>';
- }
- svg.innerHTML=out;
-}
-function update(){
- var k=Number(slider.value),orig=mode==='enlarge'?2:4,side=mode==='enlarge'?orig*k:orig/k;
- var oa=orig*orig,na=side*side;
- $('scaleLabel').textContent=mode==='enlarge'?k+' 倍':'1/'+k+' 倍';
- $('originalSide').textContent=orig+' 格';$('originalArea').textContent=oa+' 格';
- $('changedSideLabel').textContent=mode==='enlarge'?'放大後邊長':'縮小後邊長';
- $('changedAreaLabel').textContent=mode==='enlarge'?'放大後面積':'縮小後面積';
- $('changedSide').textContent=side+' 格';$('changedArea').textContent=na+' 格';
- $('originalCaption').textContent=orig+' × '+orig+' = '+oa+' 格';
- $('changedTitle').textContent=mode==='enlarge'?'放大圖（'+k+' 倍）':'縮小圖（1/'+k+' 倍）';
- $('changedCaption').textContent=side+' × '+side+' = '+na+' 格';
- $('areaMultiple').textContent=mode==='enlarge'?(k*k)+' 倍':'1/'+(k*k)+' 倍';
- $('formula').textContent=mode==='enlarge'?k+' × '+k+' = '+(k*k):'1/'+k+' × 1/'+k+' = 1/'+(k*k);
- if(mode==='enlarge'){
-  $('prompt').innerHTML='<b>想一想：</b><br>原圖是 2 × 2 格。邊長放大 '+k+' 倍後，橫向和縱向各排 '+k+' 個原圖，總共會有幾個原圖？';
-  $('colorTitle').textContent=k+' 倍放大圖裡，有 '+(k*k)+' 個「2 × 2 原圖」';
-  $('colorExplanation').textContent='原圖是 2 × 2 格。放大圖橫向排 '+k+' 個原圖、縱向也排 '+k+' 個原圖，因此一共是 '+k+' × '+k+' = '+(k*k)+' 個原圖。每一個不同顏色的大區塊，都是一個完整的 2 × 2 原圖。';
-  $('shrinkNote').hidden=true;
-  $('legend').innerHTML='<span><i class="dot" style="background:#f8c86a"></i>每個顏色代表一個 2 × 2 原圖</span><span>細格線代表 1 格</span>';
-  drawSquare($('original'),2,28,122,'#3978d5',false,2);
-  drawSquare($('changed'),side,28,(300-side*28)/2,'#159b68',true,2);
- }else{
-  $('prompt').innerHTML='<b>想一想：</b><br>原圖是 4 × 4 格。邊長縮小為 1/'+k+'，縮圖的邊長會變成幾格？原圖可以排進幾個這樣的縮圖？';
-  $('colorTitle').textContent='1/'+k+' 倍縮圖，只占原圖的 1/'+(k*k);
-  $('colorExplanation').textContent=k===2?'原圖是 4 × 4 格，縮圖固定貼齊左上角。1/2 倍縮圖是 2 × 2 格；原圖可以排成橫向 2 個、縱向 2 個，共 4 個縮圖。':'原圖是 4 × 4 格，縮圖固定貼齊左上角。1/4 倍縮圖是 1 × 1 格；原圖可以排成橫向 4 個、縱向 4 個，共 16 個縮圖。';
-  $('shrinkNote').hidden=false;
-  $('shrinkNote').textContent=k===2?'看虛線框：原圖可以分成 4 個一樣大的 2 × 2 區域。左上角綠色區域就是其中 1 個，所以縮圖面積是原圖的 1/4。':'看虛線框：原圖可以分成 16 個一樣大的 1 × 1 區域。左上角綠色區域就是其中 1 個，所以縮圖面積是原圖的 1/16。';
-  $('legend').innerHTML='<span><i class="dot" style="background:#69c49c"></i>綠色：縮小後的圖</span><span><i class="dot" style="background:#aab5c3"></i>灰色虛線：原圖剩餘範圍與分格</span>';
-  drawSquare($('original'),4,42,66,'#3978d5',false,1);
-  drawShrink($('changed'),side);
- }
-}
-function setMode(m){
- mode=m;$('enlargeMode').classList.toggle('active',m==='enlarge');$('shrinkMode').classList.toggle('active',m==='shrink');
- if(m==='enlarge'){slider.min=2;slider.max=4;slider.step=1;slider.value=2;$('ticks').innerHTML='<span>2 倍</span><span>3 倍</span><span>4 倍</span>';}
- else{slider.min=2;slider.max=4;slider.step=2;slider.value=2;$('ticks').innerHTML='<span>1/2 倍</span><span></span><span>1/4 倍</span>';}
- update();
-}
-var questions=[
- {tag:'放大圖',q:'正方形的邊長放大 2 倍，面積會變成原來的幾倍？',o:['2 倍','3 倍','4 倍','8 倍'],a:2,e:'邊長放大 2 倍，長和寬都放大 2 倍，所以 2 × 2 = 4 倍。'},
- {tag:'放大圖',q:'長方形的長和寬都放大 3 倍，面積會變成原來的幾倍？',o:['3 倍','6 倍','9 倍','12 倍'],a:2,e:'面積要看長 × 寬，因此 3 × 3 = 9 倍。'},
- {tag:'放大圖',q:'一個圖形的邊長放大 4 倍，原本面積是 5 平方公分，放大後面積是多少？',o:['20 平方公分','40 平方公分','60 平方公分','80 平方公分'],a:3,e:'面積放大 4 × 4 = 16 倍，所以 5 × 16 = 80 平方公分。'},
- {tag:'縮小圖',q:'正方形的邊長縮小為原來的 1/2，面積會變成原來的幾分之幾？',o:['1/2','1/3','1/4','1/8'],a:2,e:'長和寬都縮小為 1/2，所以面積是 1/2 × 1/2 = 1/4。'},
- {tag:'縮小圖',q:'正方形的邊長縮小為原來的 1/4，面積會變成原來的幾分之幾？',o:['1/4','1/8','1/12','1/16'],a:3,e:'面積倍數是 1/4 × 1/4 = 1/16。'},
- {tag:'綜合題',q:'原圖面積是 36 平方公分，縮小圖的邊長是原圖的 1/2，縮小圖面積是多少？',o:['9 平方公分','12 平方公分','18 平方公分','24 平方公分'],a:0,e:'縮小後面積是原來的 1/4，所以 36 ÷ 4 = 9 平方公分。'}
-];
-var answers={};
-function score(){
- var n=Object.keys(answers).length,c=0;
- questions.forEach(function(q,i){if(answers[i]===q.a)c++;});
- $('quizScore').textContent=c+' / 6 題';
- $('quizProgress').textContent=n===6?'完成練習！做得很好！':'已完成 '+n+' / 6 題';
-}
-function renderQuiz(){
- var html='';
- questions.forEach(function(q,i){
-  var bg=q.tag==='放大圖'?'#e7f0ff':q.tag==='縮小圖'?'#f0eaff':'#e8f6ef';
-  html+='<div class="quiz-card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:7px"><b>第 '+(i+1)+' 題</b><span style="font-size:11px;background:'+bg+';padding:4px 8px;border-radius:20px">'+q.tag+'</span></div><div style="line-height:1.7">'+q.q+'</div><div class="quiz-options">';
-  q.o.forEach(function(opt,j){html+='<button type="button" data-q="'+i+'" data-a="'+j+'" '+(answers[i]!==undefined?'disabled':'')+'>'+('ABCD'[j])+'. '+opt+'</button>';});
-  html+='</div><div class="feedback" id="quizFeedback'+i+'"></div></div>';
- });
- $('quizList').innerHTML=html;
- document.querySelectorAll('#quizList button[data-q]').forEach(function(btn){
-  btn.addEventListener('click',function(){
-   var qi=Number(btn.getAttribute('data-q')),ai=Number(btn.getAttribute('data-a'));
-   if(answers[qi]!==undefined)return;
-   answers[qi]=ai;
-   var q=questions[qi],ok=ai===q.a,card=btn.parentNode;
-   Array.prototype.forEach.call(card.querySelectorAll('button'),function(b,j){
-    b.disabled=true;
-    if(j===q.a){b.style.background='#e3f5eb';b.style.border='2px solid #159b68';}
-    else if(j===ai&&!ok){b.style.background='#fff0ed';b.style.border='2px solid #d97757';}
-   });
-   var fb=$('quizFeedback'+qi);
-   fb.textContent=(ok?'答對了！':'再加油！正確答案是 '+('ABCD'[q.a])+'。')+' '+q.e;
-   fb.style.color=ok?'#11865a':'#a65335';score();
-  });
- });
- score();
-}
-$('enlargeMode').addEventListener('click',function(){setMode('enlarge');});
-$('shrinkMode').addEventListener('click',function(){setMode('shrink');});
-slider.addEventListener('input',update);
-$('reset').addEventListener('click',function(){answers={};renderQuiz();});
-update();renderQuiz();
-})();
-</script>
 </body>
 </html>
