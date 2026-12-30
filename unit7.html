@@ -1,24 +1,32 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第7單元｜圓面積與扇形面積｜六年級數學</title><style>
-:root{--ink:#203047;--muted:#65758b;--paper:#f3f6fa;--line:#dce5ef;--blue:#3978d5;--green:#159b68}
+:root{--ink:#463d32;--muted:#806b55;--paper:#f5efe4;--line:#ddd0bc;--blue:#3978d5;--green:#159b68;--accent:#795b3d}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
-header{color:white;padding:28px 20px;background:linear-gradient(120deg,#245bb2,#268c83)}header .wrap,main{max-width:1050px;margin:auto}
+header{background:#e8ddca;color:var(--ink);padding:28px 20px;border-bottom:1px solid var(--line)}header .wrap,main{max-width:1050px;margin:auto}
 h1{font-size:clamp(27px,4vw,38px);margin:7px 0}header p{line-height:1.6;margin:0}
 main{padding:22px 16px 45px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 5px 18px #24364b0b}
-.tag{font-size:12px;font-weight:850;letter-spacing:.08em;color:var(--green)}h2{font-size:19px;margin:5px 0 14px}
-button{border:0;border-radius:11px;padding:11px 14px;font-weight:750;cursor:pointer;background:#eaf0f8;color:#29415f}button.active{background:#245fb5;color:white}
-input[type=range]{width:100%;accent-color:var(--green)}.control{display:flex;align-items:center;gap:12px}.big{font-size:26px;font-weight:900;color:var(--green);min-width:90px}
-.note{background:#fff8e8;border:1px solid #f1dfb2;border-radius:13px;padding:14px;line-height:1.75;margin-top:14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.stat{background:#f5f7fa;border-radius:12px;padding:12px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:22px}
-canvas,svg{display:block;width:100%;height:auto;max-width:100%}.visual{background:#f7f9fc;border-radius:14px;padding:10px;text-align:center}
-.formula{font-size:clamp(22px,4vw,32px);font-weight:900;color:#11865a;text-align:center;background:#eaf7f1;border:1px solid #c8ead9;border-radius:14px;padding:14px;margin-top:12px}
-.quiz{background:#f8fafc;border-radius:14px;padding:15px;margin:12px 0}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.opts button{text-align:left;border:1px solid var(--line)}
+.card{background:#fffcf6;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:none}
+.tag{font-size:12px;font-weight:850;letter-spacing:.08em;color:var(--accent)}h2{font-size:19px;margin:5px 0 14px}
+button{border:0;border-radius:11px;padding:11px 14px;font-weight:750;cursor:pointer;background:#ece0ce;color:#463d32}button.active{background:#795b3d;color:white}
+input[type=range]{width:100%;accent-color:var(--accent)}.control{display:flex;align-items:center;gap:12px}.big{font-size:26px;font-weight:900;color:var(--accent);min-width:90px}
+.note{background:#f5ead5;border:1px solid #e4d0ad;border-radius:13px;padding:14px;line-height:1.75;margin-top:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.stat{background:#f1e8db;border-radius:12px;padding:12px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:22px}
+canvas,svg{display:block;width:100%;height:auto;max-width:100%}.visual{background:#f7f1e7;border-radius:14px;padding:10px;text-align:center}
+.formula{font-size:clamp(22px,4vw,32px);font-weight:900;color:#765433;text-align:center;background:#efe4d0;border:1px solid #d9c5a4;border-radius:14px;padding:14px;margin-top:12px}
+.quiz{background:#f7f1e7;border-radius:14px;padding:15px;margin:12px 0}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.opts button{text-align:left;border:1px solid var(--line)}
 .feedback{font-weight:700;line-height:1.6;min-height:24px;margin-top:8px}
-a{color:#245fb5}footer{text-align:center;color:var(--muted);font-size:13px;padding:15px}
+a{color:#795b3d}footer{text-align:center;color:var(--muted);font-size:13px;padding:15px}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.card{padding:16px}}
 
-.fraction{display:inline-flex;vertical-align:middle;flex-direction:column;align-items:center;justify-content:center;font-size:.92em;line-height:1.05;margin:0 5px;min-width:34px}.fraction .top{border-bottom:2px solid currentColor;padding:0 5px 3px}.fraction .bottom{padding:3px 5px 0}.formula-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;line-height:1.7}.step-line{background:#f4f7fb;border-radius:10px;padding:10px;margin:8px 0;line-height:1.8}.primary-action{background:#245fb5;color:white}.animal{font-size:25px}
+.fraction{display:inline-flex;vertical-align:middle;flex-direction:column;align-items:center;justify-content:center;font-size:.92em;line-height:1.05;margin:0 5px;min-width:34px}.fraction .top{border-bottom:2px solid currentColor;padding:0 5px 3px}.fraction .bottom{padding:3px 5px 0}.formula-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;line-height:1.7}.step-line{background:#f1e8db;border-radius:10px;padding:10px;margin:8px 0;line-height:1.8}.primary-action{background:#795b3d;color:white}.animal{font-size:25px}
 
+
+header .wrap>div:first-child{color:var(--muted);font-size:14px;font-weight:650;letter-spacing:.06em}
+header p{color:var(--ink);opacity:.9}
+button,select,input[type=number]{font-family:inherit}
+button:hover:not(:disabled){filter:brightness(.97)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+select,input[type=number]{background:#fffcf6;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;min-width:0}
+footer a{display:inline-block;color:var(--accent);text-underline-offset:4px}
 </style></head><body><header><div class="wrap"><div>康軒版國小六年級數學・第 7 單元</div><h1>圓面積與扇形面積</h1><p>用圖形理解圓面積公式，再觀察圓心角如何決定扇形面積。</p></div></header><main>
 <div class="grid">
 <section class="card"><div class="tag">STEP 1 · 圓面積</div><h2>圓的面積怎麼算？</h2>
@@ -76,7 +84,7 @@ a{color:#245fb5}footer{text-align:center;color:var(--muted);font-size:13px;paddi
   <span><span style="display:inline-block;width:12px;height:12px;background:#9bd8ad;border:1px solid #32965b;border-radius:3px;vertical-align:-1px"></span> 大扇形（3/4 圓）</span>
   <span><span style="display:inline-block;width:12px;height:12px;background:#f6cf78;border:1px solid #bd8b25;border-radius:3px;vertical-align:-1px"></span> 小扇形（1/4 圓）</span>
  </div>
- <div id="obStage" style="background:white;border:1px solid #dce5ef;border-radius:9px;padding:9px;font-size:14px;font-weight:750;text-align:center"></div>
+ <div id="obStage" style="background:#fffcf6;border:1px solid #ddd0bc;border-radius:9px;padding:9px;font-size:14px;font-weight:750;text-align:center"></div>
  <small>棕色線是繩子，灰色牛舍是不能穿越的障礙物。圖中長度使用相同的比例。</small>
 </div>
 </div>
