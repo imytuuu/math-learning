@@ -5,23 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>邊長改變，面積怎麼變？｜六年級數學</title>
 <style>
-:root{--blue:#3978d5;--green:#159b68;--ink:#203047;--muted:#65758b;--paper:#f3f6fa;--line:#dce5ef}
+:root{--blue:#3978d5;--green:#159b68;--ink:#463d32;--muted:#806b55;--paper:#f5efe4;--line:#ddd0bc;--accent:#795b3d}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
-header{background:linear-gradient(120deg,#245bb2,#268c83);color:white;padding:28px 20px}header .wrap,main{max-width:1080px;margin:auto}
+header{background:#e8ddca;color:var(--ink);padding:28px 20px;border-bottom:1px solid var(--line)}header .wrap,main{max-width:1080px;margin:auto}
 h1{font-size:clamp(26px,4vw,39px);margin:5px 0 8px}header p{margin:0;line-height:1.6;opacity:.95}main{padding:22px 16px 45px}
-.layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #24364b0b;margin-bottom:16px}
-.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--green);font-weight:850}h2{font-size:19px;margin:5px 0 14px}
-.mode{display:flex;gap:8px;margin:12px 0 18px}.mode button{flex:1;background:#eef2f8;color:#344761}.mode button.active{background:#245fb5;color:white}
+.layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px}.card{background:#fffcf6;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:none;margin-bottom:16px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:850}h2{font-size:19px;margin:5px 0 14px}
+.mode{display:flex;gap:8px;margin:12px 0 18px}.mode button{flex:1;background:#ece0ce;color:#463d32}.mode button.active{background:#795b3d;color:white}
 button{border:0;border-radius:11px;padding:11px 14px;font-weight:750;cursor:pointer}button:hover{filter:brightness(.97)}button:disabled{cursor:default}
-.sliderline{display:flex;align-items:center;gap:12px}.big{font-size:29px;font-weight:900;color:var(--green);min-width:86px}input[type=range]{width:100%;accent-color:var(--green)}
-.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.note{background:#fff8e8;border:1px solid #f1dfb2;border-radius:13px;padding:14px;line-height:1.75;margin-top:16px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.stat{background:#f5f7fa;border-radius:12px;padding:12px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:24px}
-.visuals{display:grid;grid-template-columns:1fr 1fr;gap:10px}.visualbox{background:#f7f9fc;border-radius:14px;padding:9px;text-align:center;min-width:0}.visualbox h3{margin:3px 0;font-size:15px}.visualbox small{color:var(--muted);display:block;min-height:20px}
+.sliderline{display:flex;align-items:center;gap:12px}.big{font-size:29px;font-weight:900;color:var(--accent);min-width:86px}input[type=range]{width:100%;accent-color:var(--accent)}
+.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.note{background:#f5ead5;border:1px solid #e4d0ad;border-radius:13px;padding:14px;line-height:1.75;margin-top:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.stat{background:#f1e8db;border-radius:12px;padding:12px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:24px}
+.visuals{display:grid;grid-template-columns:1fr 1fr;gap:10px}.visualbox{background:#f7f1e7;border-radius:14px;padding:9px;text-align:center;min-width:0}.visualbox h3{margin:3px 0;font-size:15px}.visualbox small{color:var(--muted);display:block;min-height:20px}
 svg{display:block;width:100%;height:auto;aspect-ratio:1/1;max-height:330px}.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.result{background:#eaf7f1;border:1px solid #c8ead9;border-radius:14px;padding:15px;margin-top:13px;text-align:center}.equation{font-size:clamp(24px,4vw,34px);font-weight:900;color:#11865a}
-.quiz-card{background:#f8fafc;border-radius:14px;padding:15px}.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.quiz-options button{background:#f2f5fa;border:1px solid var(--line);text-align:left}.feedback{min-height:25px;font-weight:700;line-height:1.6;margin-top:8px}
+.result{background:#efe4d0;border:1px solid #d9c5a4;border-radius:14px;padding:15px;margin-top:13px;text-align:center}.equation{font-size:clamp(24px,4vw,34px);font-weight:900;color:#765433}
+.quiz-card{background:#f7f1e7;border-radius:14px;padding:15px}.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.quiz-options button{background:#f1e8db;border:1px solid var(--line);text-align:left}.feedback{min-height:25px;font-weight:700;line-height:1.6;margin-top:8px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.card{padding:16px}}@media(max-width:430px){.visualbox{padding:6px}.stats{gap:7px}.stat strong{font-size:21px}}
+
+header .wrap>div:first-child{color:var(--muted);font-size:14px;font-weight:650;letter-spacing:.06em}
+header p{color:var(--ink);opacity:.9}
+button,select,input[type=number]{font-family:inherit}
+button:hover:not(:disabled){filter:brightness(.97)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+select,input[type=number]{background:#fffcf6;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;min-width:0}
+footer a{display:inline-block;color:var(--accent);text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -66,7 +74,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
 <p style="color:var(--muted);font-size:14px">共 6 題。每題選出答案後，可以立即查看解析。</p>
 <div id="quizList" style="display:grid;gap:14px"></div>
 <div class="result"><div>目前答對</div><div class="equation" id="quizScore">0 / 6 題</div><div id="quizProgress">慢慢想，不用急！</div></div>
-<button id="reset" style="background:#e8eef7;color:#29415f;margin-top:12px">重新作答</button>
+<button id="reset" style="background:#ece0ce;color:#463d32;margin-top:12px">重新作答</button>
 </section>
 <footer>六年級數學互動教材｜可離線使用，建議搭配投影或觸控螢幕教學</footer>
 </main>
@@ -172,7 +180,7 @@ function score(){
 function renderQuiz(){
  var html='';
  questions.forEach(function(q,i){
-  var bg=q.tag==='放大圖'?'#e7f0ff':q.tag==='縮小圖'?'#f0eaff':'#e8f6ef';
+  var bg=q.tag==='放大圖'?'#e9dec9':q.tag==='縮小圖'?'#ede1d7':'#f2e9d5';
   html+='<div class="quiz-card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:7px"><b>第 '+(i+1)+' 題</b><span style="font-size:11px;background:'+bg+';padding:4px 8px;border-radius:20px">'+q.tag+'</span></div><div style="line-height:1.7">'+q.q+'</div><div class="quiz-options">';
   q.o.forEach(function(opt,j){html+='<button type="button" data-q="'+i+'" data-a="'+j+'" '+(answers[i]!==undefined?'disabled':'')+'>'+('ABCD'[j])+'. '+opt+'</button>';});
   html+='</div><div class="feedback" id="quizFeedback'+i+'"></div></div>';
