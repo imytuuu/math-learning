@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第8單元｜認識速率｜六年級數學</title><style>
+:root{--ink:#203047;--muted:#65758b;--paper:#f3f6fa;--line:#dce5ef;--blue:#3978d5;--green:#159b68}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{color:white;padding:28px 20px;background:linear-gradient(120deg,#245bb2,#268c83)}header .wrap,main{max-width:1050px;margin:auto}
+h1{font-size:clamp(27px,4vw,38px);margin:7px 0}header p{line-height:1.6;margin:0}
+main{padding:22px 16px 45px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 5px 18px #24364b0b}
+.tag{font-size:12px;font-weight:850;letter-spacing:.08em;color:var(--green)}h2{font-size:19px;margin:5px 0 14px}
+button{border:0;border-radius:11px;padding:11px 14px;font-weight:750;cursor:pointer;background:#eaf0f8;color:#29415f}button.active{background:#245fb5;color:white}
+input[type=range]{width:100%;accent-color:var(--green)}.control{display:flex;align-items:center;gap:12px}.big{font-size:26px;font-weight:900;color:var(--green);min-width:90px}
+.note{background:#fff8e8;border:1px solid #f1dfb2;border-radius:13px;padding:14px;line-height:1.75;margin-top:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.stat{background:#f5f7fa;border-radius:12px;padding:12px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:22px}
+canvas,svg{display:block;width:100%;height:auto;max-width:100%}.visual{background:#f7f9fc;border-radius:14px;padding:10px;text-align:center}
+.formula{font-size:clamp(22px,4vw,32px);font-weight:900;color:#11865a;text-align:center;background:#eaf7f1;border:1px solid #c8ead9;border-radius:14px;padding:14px;margin-top:12px}
+.quiz{background:#f8fafc;border-radius:14px;padding:15px;margin:12px 0}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.opts button{text-align:left;border:1px solid var(--line)}
+.feedback{font-weight:700;line-height:1.6;min-height:24px;margin-top:8px}
+a{color:#245fb5}footer{text-align:center;color:var(--muted);font-size:13px;padding:15px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+</style></head><body><header><div class="wrap"><div>康軒版國小六年級數學・第 8 單元</div><h1>認識速率</h1><p>用距離、時間與速率的互動調整，理解公式與單位換算。</p></div></header><main>
+<div class="grid">
+<section class="card"><div class="tag">STEP 1 · 認識速率</div><h2>相同時間，誰走得比較遠？</h2>
+<p>速率表示物體移動的快慢。相同時間內走得越遠，速率越快。</p><div class="note"><strong>速率 = 距離 ÷ 時間</strong><br>距離 = 速率 × 時間<br>時間 = 距離 ÷ 速率</div>
+<div class="tag" style="margin-top:18px">STEP 2 · 自己調整數值</div>
+<label>距離：<strong id="distLabel">120 公里</strong></label><input id="dist" type="range" min="10" max="300" step="10" value="120">
+<label>時間：<strong id="timeLabel">2 小時</strong></label><input id="time" type="range" min="1" max="10" value="2">
+<div class="stats"><div class="stat"><span>距離</span><strong id="distVal">120 km</strong></div><div class="stat"><span>時間</span><strong id="timeVal">2 hr</strong></div><div class="stat"><span>平均速率</span><strong id="speedVal">60 km/hr</strong></div><div class="stat"><span>每小時</span><strong>60 分鐘</strong></div></div>
+</section>
+<section class="card"><div class="tag">視覺觀察</div><h2>速率就是每單位時間走多遠</h2><div class="visual"><svg id="road" viewBox="0 0 320 230" role="img" aria-label="距離和時間示意圖"><rect x="15" y="75" width="290" height="70" rx="14" fill="#dfe7ef"/><path d="M25 110 H295" stroke="white" stroke-width="5" stroke-dasharray="18 12"/><circle cx="55" cy="110" r="18" fill="#3978d5"/><text x="55" y="115" text-anchor="middle" fill="white" font-size="12">起</text><circle cx="265" cy="110" r="18" fill="#159b68"/><text x="265" y="115" text-anchor="middle" fill="white" font-size="12">終</text><text x="160" y="55" text-anchor="middle" fill="#203047" font-size="14">距離 ÷ 時間 = 速率</text></svg><small>把總距離平均分配到每一小時，就得到每小時行進的距離。</small></div><div class="formula" id="speedFormula">120 ÷ 2 = 60 km/hr</div></section>
+</div>
+<section class="card"><div class="tag">STEP 3 · 速率單位換算</div><h2>時速、公尺／分、秒速</h2>
+<div class="grid"><div><p><strong>常用換算：</strong></p><ul><li>1 小時 = 60 分鐘</li><li>1 分鐘 = 60 秒</li><li>1 公里 = 1000 公尺</li></ul><div class="note">km/hr → m/min：乘以 1000，再除以 60。<br>km/hr → m/sec：乘以 1000，再除以 3600。</div></div>
+<div><label>輸入時速（公里／小時）</label><input id="convert" type="range" min="1" max="120" value="60"><div class="stats"><div class="stat"><span>時速</span><strong id="kmh">60 km/hr</strong></div><div class="stat"><span>公尺／分</span><strong id="mpm">1000 m/min</strong></div><div class="stat"><span>公尺／秒</span><strong id="mps">16.67 m/sec</strong></div></div></div></div>
+</section>
+<section class="card"><div class="tag">STEP 4 · 小試身手</div><h2>選出正確答案</h2><div id="quiz"></div></section><footer><a href="./index.html">← 回到數學互動教室首頁</a></footer></main><script>
+const $=id=>document.getElementById(id),d=$('dist'),t=$('time'),c=$('convert');
+function draw(){let dist=+d.value,time=+t.value,s=dist/time;$('distLabel').textContent=dist+' 公里';$('timeLabel').textContent=time+' 小時';$('distVal').textContent=dist+' km';$('timeVal').textContent=time+' hr';$('speedVal').textContent=s.toFixed(2)+' km/hr';$('speedFormula').textContent=dist+' ÷ '+time+' = '+s.toFixed(2)+' km/hr';}
+function convert(){let v=+c.value;$('kmh').textContent=v+' km/hr';$('mpm').textContent=(v*1000/60).toFixed(2)+' m/min';$('mps').textContent=(v*1000/3600).toFixed(2)+' m/sec';}
+d.addEventListener('input',draw);t.addEventListener('input',draw);c.addEventListener('input',convert);draw();convert();
+const qs=[['走了 150 公里，花了 3 小時，平均時速是多少？',['30 km/hr','50 km/hr','150 km/hr','450 km/hr'],1,'150 ÷ 3 = 50 km/hr。'],['時速 72 公里等於秒速多少公尺？',['10 m/sec','12 m/sec','20 m/sec','72 m/sec'],0,'72 × 1000 ÷ 3600 = 20 m/sec。',2],['速度每小時 60 公里，行駛 2.5 小時可走多遠？',['120 公里','150 公里','180 公里','240 公里'],1,'距離 = 速率 × 時間 = 60 × 2.5 = 150 公里。']];
+$('quiz').innerHTML=qs.map((q,i)=>'<div class="quiz"><b>第 '+(i+1)+' 題</b><p>'+q[0]+'</p><div class="opts">'+q[1].map((o,j)=>'<button data-q="'+i+'" data-a="'+j+'">'+('ABCD'[j])+'. '+o+'</button>').join('')+'</div><div class="feedback" id="f'+i+'"></div></div>').join('');
+document.querySelectorAll('#quiz button').forEach(b=>b.addEventListener('click',()=>{let i=+b.dataset.q,a=+b.dataset.a,q=qs[i],correct=q.length===6?q[4]:q[2],f=$('f'+i);f.textContent=(a===correct?'答對了！':'再想想，正確答案是 '+('ABCD'[correct])+'。')+q[3];f.style.color=a===correct?'#11865a':'#a65335';b.parentNode.querySelectorAll('button').forEach(x=>x.disabled=true);}));
+</script></body></html>
