@@ -16,10 +16,12 @@ canvas,svg{display:block;width:100%;height:auto;max-width:100%}.visual{backgroun
 .feedback{font-weight:700;line-height:1.6;min-height:24px;margin-top:8px}
 a{color:#245fb5}footer{text-align:center;color:var(--muted);font-size:13px;padding:15px}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+
+.fraction{display:inline-flex;vertical-align:middle;flex-direction:column;align-items:center;justify-content:center;font-size:.92em;line-height:1.05;margin:0 5px;min-width:34px}.fraction .top{border-bottom:2px solid currentColor;padding:0 5px 3px}.fraction .bottom{padding:3px 5px 0}.formula-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;line-height:1.7}.step-line{background:#f4f7fb;border-radius:10px;padding:10px;margin:8px 0;line-height:1.8}.primary-action{background:#245fb5;color:white}.animal{font-size:25px}
 </style></head><body><header><div class="wrap"><div>康軒版國小六年級數學・第 8 單元</div><h1>認識速率</h1><p>用距離、時間與速率的互動調整，理解公式與單位換算。</p></div></header><main>
 <div class="grid">
 <section class="card"><div class="tag">STEP 1 · 認識速率</div><h2>相同時間，誰走得比較遠？</h2>
-<p>速率表示物體移動的快慢。相同時間內走得越遠，速率越快。</p><div class="note"><strong>速率 = 距離 ÷ 時間</strong><br>距離 = 速率 × 時間<br>時間 = 距離 ÷ 速率</div>
+<p>速率表示物體移動的快慢。相同時間內走得越遠，速率越快。</p><div class="note"><strong>三個公式要會互相變換：</strong><br>① 速率 = 距離 ÷ 時間<br>② 時間 = 距離 ÷ 速率<br>③ 距離 = 速率 × 時間<br><div class="visual" style="margin-top:10px"><svg viewBox="0 0 300 165" role="img" aria-label="速率公式三角形"><path d="M150 12 L35 145 L265 145 Z" fill="#eaf3ff" stroke="#3978d5" stroke-width="3"/><path d="M92 78 H208 M150 78 V145" stroke="#3978d5" stroke-width="2"/><text x="150" y="64" text-anchor="middle" font-size="18" font-weight="bold" fill="#245fb5">距離</text><text x="112" y="118" text-anchor="middle" font-size="15" fill="#203047">速率</text><text x="190" y="118" text-anchor="middle" font-size="15" fill="#203047">時間</text></svg></div></div>
 <div class="tag" style="margin-top:18px">STEP 2 · 自己調整數值</div>
 <label>距離：<strong id="distLabel">120 公里</strong></label><input id="dist" type="range" min="10" max="300" step="10" value="120">
 <label>時間：<strong id="timeLabel">2 小時</strong></label><input id="time" type="range" min="1" max="10" value="2">
@@ -31,10 +33,40 @@ a{color:#245fb5}footer{text-align:center;color:var(--muted);font-size:13px;paddi
 <div class="grid"><div><p><strong>常用換算：</strong></p><ul><li>1 小時 = 60 分鐘</li><li>1 分鐘 = 60 秒</li><li>1 公里 = 1000 公尺</li></ul><div class="note">km/hr → m/min：乘以 1000，再除以 60。<br>km/hr → m/sec：乘以 1000，再除以 3600。</div></div>
 <div><label>輸入時速（公里／小時）</label><input id="convert" type="range" min="1" max="120" value="60"><div class="stats"><div class="stat"><span>時速</span><strong id="kmh">60 km/hr</strong></div><div class="stat"><span>公尺／分</span><strong id="mpm">1000 m/min</strong></div><div class="stat"><span>公尺／秒</span><strong id="mps">16.67 m/sec</strong></div></div></div></div>
 </section>
-<section class="card"><div class="tag">STEP 4 · 小試身手</div><h2>選出正確答案</h2><div id="quiz"></div></section><footer><a href="./index.html">← 回到數學互動教室首頁</a></footer></main><script>
+
+<section class="card"><div class="tag">STEP 4 · 單位換算工具箱</div><h2>時間、距離與速率單位，一次學會</h2>
+<div class="grid"><div><h3>時間單位換算</h3><p>1 小時 = 60 分鐘；1 分鐘 = 60 秒；所以 1 小時 = 3600 秒。</p><label>數量 <input id="timeAmount" type="number" min="0" step="any" value="1" style="width:90px;padding:8px"></label><div class="control"><select id="timeFrom"><option value="h">小時</option><option value="min">分鐘</option><option value="sec">秒鐘</option></select><span>換成</span><select id="timeTo"><option value="min">分鐘</option><option value="sec">秒鐘</option><option value="h">小時</option></select></div><div class="step-line" id="timeSteps"></div></div>
+<div><h3>距離單位換算</h3><p>1 公里 = 1000 公尺；1 公尺 = 100 公分；所以 1 公里 = 100000 公分。</p><label>數量 <input id="distAmount" type="number" min="0" step="any" value="1" style="width:90px;padding:8px"></label><div class="control"><select id="distFrom"><option value="km">公里</option><option value="m">公尺</option><option value="cm">公分</option></select><span>換成</span><select id="distTo"><option value="m">公尺</option><option value="cm">公分</option><option value="km">公里</option></select></div><div class="step-line" id="distSteps"></div></div></div>
+<div class="note"><b>常用單位關係總整理</b><br>時間：1 小時 = 60 分鐘 = 3600 秒；1 分鐘 = 60 秒。<br>距離：1 公里 = 1000 公尺 = 100000 公分；1 公尺 = 100 公分。</div>
+</section>
+<section class="card"><div class="tag">STEP 5 · 速率單位換算</div><h2>換算不只看答案，也要看每一步</h2>
+<p>速率單位同時包含「距離單位」和「時間單位」。先換距離，再換時間，注意分子與分母的換算方向。</p>
+<div class="grid"><div><label>速率數值 <input id="speedAmount" type="number" min="0" step="any" value="6" style="width:90px;padding:8px"></label>
+<div class="control"><select id="speedDistFrom"><option value="km">公里</option><option value="m">公尺</option><option value="cm">公分</option></select><span>／</span><select id="speedTimeFrom"><option value="h">小時</option><option value="min">分鐘</option><option value="sec">秒鐘</option></select></div>
+<p>換算成：</p><div class="control"><select id="speedDistTo"><option value="m">公尺</option><option value="km">公里</option><option value="cm">公分</option></select><span>／</span><select id="speedTimeTo"><option value="min">分鐘</option><option value="sec">秒鐘</option><option value="h">小時</option></select></div></div>
+<div><div class="formula" id="speedConvertResult">6 km/hr = 100 m/min</div><div class="step-line" id="speedConvertSteps"></div></div></div>
+<div class="note"><b>重要觀念：</b>6 km/hr 的意思是「1 小時走 6 公里」。換成每分鐘時，要把 6 公里平均分給 60 分鐘：6 ÷ 60 = 0.1 km/min = 100 m/min。不是 6 × 60。</div>
+</section>
+<section class="card"><div class="tag">STEP 6 · 小試身手</div><h2>選出正確答案</h2><div id="quiz"></div></section><footer><a href="./index.html">← 回到數學互動教室首頁</a></footer></main><script>
 const $=id=>document.getElementById(id),d=$('dist'),t=$('time'),c=$('convert');
 function draw(){let dist=+d.value,time=+t.value,s=dist/time;$('distLabel').textContent=dist+' 公里';$('timeLabel').textContent=time+' 小時';$('distVal').textContent=dist+' km';$('timeVal').textContent=time+' hr';$('speedVal').textContent=s.toFixed(2)+' km/hr';$('speedFormula').textContent=dist+' ÷ '+time+' = '+s.toFixed(2)+' km/hr';}
 function convert(){let v=+c.value;$('kmh').textContent=v+' km/hr';$('mpm').textContent=(v*1000/60).toFixed(2)+' m/min';$('mps').textContent=(v*1000/3600).toFixed(2)+' m/sec';}
+const labels={h:'小時',min:'分鐘',sec:'秒鐘',km:'公里',m:'公尺',cm:'公分'};
+const timeSec={h:3600,min:60,sec:1},distM={km:1000,m:1,cm:.01};
+function updateTime(){let v=Number($('timeAmount').value)||0,from=$('timeFrom').value,to=$('timeTo').value,sec=v*timeSec[from],ans=sec/timeSec[to],steps=v+' '+labels[from]+' = '+sec+' 秒 ÷ '+timeSec[to]+' = '+ans+' '+labels[to];$('timeSteps').textContent=steps;}
+function updateDist(){let v=Number($('distAmount').value)||0,from=$('distFrom').value,to=$('distTo').value,m=v*distM[from],ans=m/distM[to];let step=v+' '+labels[from]+' = '+m+' 公尺 ÷ '+distM[to]+' = '+ans+' '+labels[to];$('distSteps').textContent=step;}
+function updateSpeed(){let v=Number($('speedAmount').value)||0,df=$('speedDistFrom').value,tf=$('speedTimeFrom').value,dt=$('speedDistTo').value,tt=$('speedTimeTo').value;
+ let metres=v*distM[df],seconds=timeSec[tf],ms=metres/seconds,target=ms/distM[dt]*timeSec[tt];
+ let first=v+' '+df+'/'+tf+' = '+metres+' 公尺/'+labels[tf];
+ let second='換成每秒：'+metres+' ÷ '+seconds+' = '+ms+' 公尺/秒';
+ let third='再換成 '+labels[dt]+'/'+labels[tt]+'：'+ms+' ÷ '+distM[dt]+' × '+timeSec[tt]+' = '+target+' '+dt+'/'+tt;
+ $('speedConvertResult').textContent=v+' '+df+'/'+tf+' = '+target.toFixed(4)+' '+dt+'/'+tt;
+ $('speedConvertSteps').textContent=first+'；'+second+'；'+third;
+}
+['timeAmount','timeFrom','timeTo'].forEach(id=>$(id).addEventListener('input',updateTime));
+['distAmount','distFrom','distTo'].forEach(id=>$(id).addEventListener('input',updateDist));
+['speedAmount','speedDistFrom','speedTimeFrom','speedDistTo','speedTimeTo'].forEach(id=>$(id).addEventListener('input',updateSpeed));
+updateTime();updateDist();updateSpeed();
 d.addEventListener('input',draw);t.addEventListener('input',draw);c.addEventListener('input',convert);draw();convert();
 const qs=[['走了 150 公里，花了 3 小時，平均時速是多少？',['30 km/hr','50 km/hr','150 km/hr','450 km/hr'],1,'150 ÷ 3 = 50 km/hr。'],['時速 72 公里等於秒速多少公尺？',['10 m/sec','12 m/sec','20 m/sec','72 m/sec'],2,'72 × 1000 ÷ 3600 = 20 m/sec。'],['速度每小時 60 公里，行駛 2.5 小時可走多遠？',['120 公里','150 公里','180 公里','240 公里'],1,'距離 = 速率 × 時間 = 60 × 2.5 = 150 公里。']];
 $('quiz').innerHTML=qs.map((q,i)=>'<div class="quiz"><b>第 '+(i+1)+' 題</b><p>'+q[0]+'</p><div class="opts">'+q[1].map((o,j)=>'<button data-q="'+i+'" data-a="'+j+'">'+('ABCD'[j])+'. '+o+'</button>').join('')+'</div><div class="feedback" id="f'+i+'"></div></div>').join('');
